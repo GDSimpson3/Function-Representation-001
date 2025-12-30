@@ -68,41 +68,41 @@ functionPY = functionMain(
         ),
 
 
-        # functionDS(
-        #     functionFlag=FunctionFlag.TRIG,
-        #     functionType=FunctionType.TAN,
-        #     generalCoefficient=-3,
-        #     nestedFunction=functionDS(
-        #         functionFlag=FunctionFlag.POLY,
-        #         terms=[Term(2, 2,variable='x'), Term(3, 1,variable='x'), Term(4, 0,variable='x')],
-        #         functionExponent=-1
-        #     )
-        # ),
+        functionDS(
+            functionFlag=FunctionFlag.TRIG,
+            functionType=FunctionType.TAN,
+            generalCoefficient=-3,
+            nestedFunction=functionDS(
+                functionFlag=FunctionFlag.POLY,
+                terms=[Term(2, 2,variable='x'), Term(3, 1,variable='x'), Term(4, 0,variable='x')],
+                functionExponent=-1
+            )
+        ),
 
     ],
-    # FunctionAsExponentMAIN=functionDS(
-    #     functionFlag=FunctionFlag.POLY,
-    #     terms=[
-    #         Term(2, 2,variable='x'),
-    #         Term(3, 1,variable='x'),
-    #         Term(4, 0,variable='x')],
-    # ),
-    # productFunction=[
-    #     functionDS(
-    #         functionFlag=FunctionFlag.POLY,
-    #         terms=[
-    #             Term(2, 2,variable='x'),
-    #             Term(3, 1,variable='z'),
-    #             Term(4, 0,variable='x')],
-    #         FunctionAsExponent=functionDS(
-    #             functionFlag=FunctionFlag.POLY,
-    #             terms=[
-    #                 Term(2, 2,variable='x'),
-    #                 Term(3, 1,variable='x'),
-    #                 Term(4, 0,variable='x')],
-    #         )
-    #     )
-    # ]
+    FunctionAsExponentMAIN=functionDS(
+        functionFlag=FunctionFlag.POLY,
+        terms=[
+            Term(2, 2,variable='x'),
+            Term(3, 1,variable='x'),
+            Term(4, 0,variable='x')],
+    ),
+    productFunction=[
+        functionDS(
+            functionFlag=FunctionFlag.POLY,
+            terms=[
+                Term(2, 2,variable='x'),
+                Term(3, 1,variable='z'),
+                Term(4, 0,variable='x')],
+            FunctionAsExponent=functionDS(
+                functionFlag=FunctionFlag.POLY,
+                terms=[
+                    Term(2, 2,variable='x'),
+                    Term(3, 1,variable='x'),
+                    Term(4, 0,variable='x')],
+            )
+        )
+    ]
 )
 
 
@@ -216,7 +216,7 @@ def FX(functionParam: functionMain, ParametersMULTIVARIATE: List[int]):
         #  EMBEDDED PRODUCT FUNCTIONS
         if functionDSParam.productFunctionTERM:
             for TermsProductFunction in functionDSParam.productFunctionTERM:
-                CompCUMU = CompCUMU + FunctionDSFX(TermsProductFunction)
+                CompCUMU = CompCUMU * FunctionDSFX(TermsProductFunction)
                 
                 
         Exponent = 1
@@ -243,7 +243,7 @@ def FX(functionParam: functionMain, ParametersMULTIVARIATE: List[int]):
 
     if functionParam.productFunction:
         for ProductFunction in functionParam.productFunction:
-            MainouterFunc = MainouterFunc + FunctionDSFX(ProductFunction)
+            MainouterFunc = MainouterFunc * FunctionDSFX(ProductFunction)
             
             
     # GREATER EXPONENTS
@@ -262,4 +262,4 @@ def FX(functionParam: functionMain, ParametersMULTIVARIATE: List[int]):
 
 
 # print(ToStringFunc(functionPY))
-print('----',FX(functionPY, [1,1,2]))
+print('---->',FX(functionPY, [1,1,2]))
